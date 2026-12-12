@@ -1,61 +1,910 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vijil - Genuine Connection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d18">
+<title>Genuine-Relation ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#100d18;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
+:root {
+  --bg: #100d18;
+  --card: #1d1728;
+  --pink: #ff69b4;
+  --pink2: #ff527f;
+  --text: #ffffff;
+  --muted: #aaa0b5;
+  --border: #382b45;
 }
-header{
- padding:25px;
- font-size:25px;
- font-weight:bold;
- color:#ff608b;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-main{padding:65px 22px}
-h1{font-size:38px;margin-bottom:12px}
-p{color:#c3b9ca;line-height:1.7}
-.card{
- background:#211a2c;
- border:1px solid #49344d;
- border-radius:22px;
- padding:28px 18px;
- margin-top:35px;
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
-button{
- background:#ff527f;
- color:white;
- border:0;
- padding:16px 35px;
- border-radius:30px;
- font-size:16px;
- margin-top:20px;
+
+button, input, textarea, select {
+  font: inherit;
 }
-footer{color:#8f8497;padding:30px;font-size:12px}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  padding: 19px 15px;
+  background: #191322;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: var(--pink);
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: white;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px 16px 100px;
+}
+
+.screen {
+  display: none;
+  animation: fade .25s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 12px 35px;
+}
+
+.hero-icon {
+  font-size: 70px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  color: var(--pink);
+  font-size: 34px;
+}
+
+.hero p {
+  max-width: 380px;
+  margin: 15px auto 25px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  background: linear-gradient(120deg, var(--pink2), var(--pink));
+  color: #fff;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+.btn:hover {
+  opacity: .9;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--pink);
+  color: var(--pink);
+}
+
+.btn-small {
+  padding: 10px;
+  width: auto;
+  display: inline-block;
+  margin: 5px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0 15px;
+  border: 1px solid var(--border);
+  background: #120f1b;
+  color: white;
+  border-radius: 10px;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--pink);
+}
+
+label {
+  color: #eee;
+  font-size: 14px;
+}
+
+.profile-avatar {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background: #33213e;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+  margin: 15px auto;
+  border: 3px solid var(--pink);
+}
+
+.profile-card {
+  text-align: center;
+}
+
+.tag {
+  display: inline-block;
+  background: #38243d;
+  color: var(--pink);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 5px 3px;
+}
+
+.nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #191322;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 3px;
+  z-index: 20;
+}
+
+.nav button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav button span {
+  font-size: 21px;
+}
+
+.nav button.active {
+  color: var(--pink);
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.message {
+  background: #30233a;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+  color: white;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.notice {
+  background: #281c32;
+  padding: 13px;
+  border-left: 3px solid var(--pink);
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 13px;
+  color: #ddd;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #766b80;
+  font-size: 12px;
+}
+
 </style>
 </head>
+
 <body>
-<header>VIJIL ❤️</header>
+
+<header>
+  <div class="logo">GENUINE-RELATION <span>❤️</span></div>
+</header>
+
 <main>
-<h1>Genuine<br>Connections.</h1>
-<p>Meet people. Share interests.<br>
-Build meaningful friendships.</p>
-<div class="card">
-<h2>Welcome to Vijil</h2>
-<p>A community built on trust,<br>
-respect and real connections.</p>
-<button onclick="alert('Welcome to Vijil!')">
-Get Started
-</button>
-</div>
+
+<!-- SCREEN 1: HOME -->
+
+<section id="home" class="screen active">
+
+  <div class="hero">
+    <div class="hero-icon">❤️</div>
+
+    <h1>Genuine Connections</h1>
+
+    <p>
+      Real conversations. Shared interests.
+      Meaningful friendships.
+      Discover genuine connections.
+    </p>
+
+    <button class="btn" onclick="showScreen('login')">
+      Get Started →
+    </button>
+
+    <button class="btn btn-outline" onclick="showScreen('discover')">
+      Explore Demo
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Our Values ✨</h2>
+    <p>💗 Respect and kindness</p>
+    <p>🤝 Genuine friendships</p>
+    <p>🌍 Shared interests</p>
+    <p>🔒 Privacy and safety</p>
+  </div>
+
+  <div class="notice">
+    This is a demonstration app. Profiles are fictional.
+    Do not share passwords, private contact details or
+    personal information.
+  </div>
+
+</section>
+
+
+<!-- SCREEN 2: LOGIN / SIGNUP -->
+
+<section id="login" class="screen">
+
+  <h1>Welcome ❤️</h1>
+  <p>Create a demo profile or continue exploring.</p>
+
+  <div class="card">
+
+    <h2>Login</h2>
+
+    <label>Email</label>
+    <input type="email" id="loginEmail"
+      placeholder="Enter email">
+
+    <label>Password</label>
+    <input type="password" id="loginPassword"
+      placeholder="Enter password">
+
+    <button class="btn" onclick="loginDemo()">
+      Continue
+    </button>
+
+    <p class="small">
+      Demo only. No real account is created and
+      passwords are not transmitted or saved.
+    </p>
+
+  </div>
+
+  <button class="btn btn-outline"
+    onclick="showScreen('profileSetup')">
+    Create Demo Profile
+  </button>
+
+  <button class="btn btn-outline"
+    onclick="showScreen('home')">
+    ← Back
+  </button>
+
+</section>
+
+
+<!-- SCREEN 3: PROFILE CREATION / PREVIEW -->
+
+<section id="profileSetup" class="screen">
+
+  <h1>Create Your Profile ✨</h1>
+
+  <p>Tell others about your interests.</p>
+
+  <div class="card">
+
+    <div class="profile-avatar" id="previewAvatar">
+      😊
+    </div>
+
+    <label>Display name</label>
+    <input id="userName" maxlength="25"
+      placeholder="Your display name">
+
+    <label>Short introduction</label>
+    <textarea id="userBio" maxlength="160"
+      placeholder="Write something about yourself"></textarea>
+
+    <label>Your interests</label>
+    <select id="userInterest">
+      <option value="">Choose an interest</option>
+      <option>Music</option>
+      <option>Movies</option>
+      <option>Travel</option>
+      <option>Art</option>
+      <option>Sports</option>
+      <option>Books</option>
+      <option>Technology</option>
+    </select>
+
+    <label>Choose an avatar</label>
+    <select id="userAvatar"
+      onchange="updateAvatar()">
+      <option value="😊">😊</option>
+      <option value="🌸">🌸</option>
+      <option value="⭐">⭐</option>
+      <option value="🎧">🎧</option>
+      <option value="🎨">🎨</option>
+    </select>
+
+    <button class="btn" onclick="saveProfile()">
+      Save Profile
+    </button>
+
+  </div>
+
+  <div class="card profile-card">
+    <h2>Profile Preview</h2>
+    <div class="profile-avatar" id="savedAvatar">😊</div>
+    <h2 id="savedName">Your Name</h2>
+    <p id="savedBio">Your introduction appears here.</p>
+    <div id="savedInterest"></div>
+  </div>
+
+</section>
+
+
+<!-- SCREEN 4: DISCOVER -->
+
+<section id="discover" class="screen">
+
+  <h1>Discover 💗</h1>
+  <p>Explore fictional profiles and shared interests.</p>
+
+  <div class="card profile-card">
+
+    <div class="profile-avatar">🎧</div>
+
+    <h2>Demo Profile 01</h2>
+
+    <p>Music lover | Creative mind</p>
+
+    <br>
+
+    <div>
+      <span class="tag">Music</span>
+      <span class="tag">Movies</span>
+      <span class="tag">Travel</span>
+    </div>
+
+    <br>
+
+    <p>
+      "Enjoys discovering new music, creative ideas
+      and interesting conversations."
+    </p>
+
+    <div class="profile-actions">
+      <button class="btn btn-outline btn-small"
+        onclick="skipProfile()">
+        Skip ✕
+      </button>
+
+      <button class="btn btn-small"
+        onclick="likeProfile()">
+        Connect ❤️
+      </button>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    These are fictional demo profiles.
+    No real matching or contact is available.
+  </div>
+
+  <div class="card">
+    <h2>Discovery Tips</h2>
+    <p>✨ Be respectful.</p>
+    <p>✨ Share common interests.</p>
+    <p>✨ Keep personal information private.</p>
+  </div>
+
+</section>
+
+
+<!-- SCREEN 5: CONNECTIONS / MESSAGES -->
+
+<section id="connections" class="screen">
+
+  <h1>Connections 🤝</h1>
+
+  <p>Your demo connection activity.</p>
+
+  <div class="card">
+
+    <h2>My Connections</h2>
+
+    <div id="connectionList" class="empty">
+      <p>No connections yet.</p>
+      <p>Explore profiles to start your demo.</p>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Messages 💬</h2>
+
+    <p>
+      Messaging is a future feature.
+      This prototype does not send or receive messages.
+    </p>
+
+    <div class="message">
+      <strong>Genuine-Relation</strong>
+      <p>Welcome! Build friendships through
+        kindness and shared interests.</p>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    Never send private photos, passwords,
+    addresses or financial information to strangers.
+  </div>
+
+</section>
+
+
+<!-- SCREEN 6: PROFILE / SETTINGS -->
+
+<section id="settings" class="screen">
+
+  <h1>My Profile ⚙️</h1>
+
+  <div class="card profile-card">
+
+    <div class="profile-avatar" id="settingsAvatar">
+      😊
+    </div>
+
+    <h2 id="settingsName">Guest</h2>
+
+    <p id="settingsBio">Welcome to Genuine-Relation.</p>
+
+    <div id="settingsInterest"></div>
+
+    <button class="btn"
+      onclick="showScreen('profileSetup')">
+      Edit Profile
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Settings</h2>
+
+    <button class="btn btn-outline"
+      onclick="showScreen('home')">
+      🏠 Home
+    </button>
+
+    <button class="btn btn-outline"
+      onclick="showScreen('discover')">
+      🔎 Discover
+    </button>
+
+    <button class="btn btn-outline"
+      onclick="showScreen('connections')">
+      🤝 Connections
+    </button>
+
+    <button class="btn btn-outline"
+      onclick="alert('Privacy: This demo stores profile details only in this browser.')">
+      🔒 Privacy
+    </button>
+
+    <button class="btn btn-outline"
+      onclick="alert('Safety: Be respectful. Block and report tools will be added in a future version.')">
+      🛡️ Safety
+    </button>
+
+    <button class="btn btn-outline"
+      onclick="resetDemo()">
+      Reset Demo
+    </button>
+
+  </div>
+
+  <div class="card">
+    <h2>About</h2>
+    <p>GENUINE-RELATION ❤️</p>
+    <p>Version 1.0</p>
+    <p>Made for genuine connections.</p>
+  </div>
+
+</section>
+
+<footer>
+  Genuine-Relation © 2026
+  <br><br>
+  Genuine Connections ❤️
+</footer>
+
 </main>
-<footer>Vijil © 2026 · Demo Prototype</footer>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="nav">
+
+  <button class="active" onclick="showScreen('home',this)">
+    <span>🏠</span>Home
+  </button>
+
+  <button onclick="showScreen('login',this)">
+    <span>🔐</span>Login
+  </button>
+
+  <button onclick="showScreen('profileSetup',this)">
+    <span>👤</span>Profile
+  </button>
+
+  <button onclick="showScreen('discover',this)">
+    <span>🔎</span>Discover
+  </button>
+
+  <button onclick="showScreen('connections',this)">
+    <span>🤝</span>Connect
+  </button>
+
+  <button onclick="showScreen('settings',this)">
+    <span>⚙️</span>Settings
+  </button>
+
+</nav>
+
+
+<script>
+
+// SCREEN NAVIGATION
+
+function showScreen(id, button) {
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
+  const target = document.getElementById(id);
+
+  if (target) {
+    target.classList.add('active');
+  }
+
+  document.querySelectorAll('.nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if (button) {
+    button.classList.add('active');
+  } else {
+    const navButton = [...document.querySelectorAll('.nav button')]
+      .find(btn => btn.getAttribute('onclick').includes("'" + id + "'"));
+
+    if (navButton) navButton.classList.add('active');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+// DEMO LOGIN
+
+function loginDemo() {
+
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+
+  if (!email || !password) {
+    alert('Please enter both fields.');
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Please enter a valid email.');
+    return;
+  }
+
+  if (password.length < 6) {
+    alert('Password must have at least 6 characters.');
+    return;
+  }
+
+  alert('Demo login successful! No account was created.');
+
+  showScreen('profileSetup');
+}
+
+
+// AVATAR PREVIEW
+
+function updateAvatar() {
+
+  const avatar = document.getElementById('userAvatar').value;
+
+  document.getElementById('previewAvatar').innerText = avatar;
+}
+
+
+// PROFILE SAVE
+
+function saveProfile() {
+
+  const name = document.getElementById('userName').value.trim();
+  const bio = document.getElementById('userBio').value.trim();
+  const interest = document.getElementById('userInterest').value;
+  const avatar = document.getElementById('userAvatar').value;
+
+  if (!name || !interest) {
+    alert('Please enter your display name and choose an interest.');
+    return;
+  }
+
+  const profile = {
+    name: name,
+    bio: bio,
+    interest: interest,
+    avatar: avatar
+  };
+
+  try {
+    localStorage.setItem('genuineDemoProfile', JSON.stringify(profile));
+  } catch (error) {
+    alert('Browser storage is unavailable.');
+    return;
+  }
+
+  updateProfileUI(profile);
+
+  alert('Demo profile saved successfully! ❤️');
+
+  showScreen('settings');
+}
+
+
+// UPDATE PROFILE UI
+
+function updateProfileUI(profile) {
+
+  document.getElementById('savedName').innerText = profile.name;
+  document.getElementById('savedBio').innerText =
+    profile.bio || 'No introduction added.';
+
+  document.getElementById('savedAvatar').innerText = profile.avatar;
+
+  document.getElementById('savedInterest').innerHTML =
+    '<span class="tag"></span>';
+
+  document.getElementById('savedInterest').firstElementChild
+    .textContent = profile.interest;
+
+  document.getElementById('settingsName').innerText = profile.name;
+  document.getElementById('settingsBio').innerText =
+    profile.bio || 'No introduction added.';
+
+  document.getElementById('settingsAvatar').innerText = profile.avatar;
+
+  document.getElementById('settingsInterest').innerHTML =
+    '<span class="tag"></span>';
+
+  document.getElementById('settingsInterest').firstElementChild
+    .textContent = profile.interest;
+}
+
+
+// LOAD SAVED PROFILE
+
+function loadProfile() {
+
+  try {
+    const saved = localStorage.getItem('genuineDemoProfile');
+
+    if (saved) {
+      const profile = JSON.parse(saved);
+
+      if (profile && typeof profile.name === 'string') {
+        updateProfileUI(profile);
+
+        document.getElementById('userName').value = profile.name;
+        document.getElementById('userBio').value = profile.bio || '';
+        document.getElementById('userInterest').value = profile.interest;
+        document.getElementById('userAvatar').value = profile.avatar;
+
+        updateAvatar();
+      }
+    }
+  } catch (error) {
+    console.log('Profile could not be loaded.');
+  }
+}
+
+
+// DEMO DISCOVERY
+
+let skippedProfiles = 0;
+
+function skipProfile() {
+
+  skippedProfiles++;
+
+  alert('Profile skipped. Demo profile ' + skippedProfiles + ' viewed.');
+
+}
+
+
+// DEMO CONNECTIONS
+
+let connections = [];
+
+function likeProfile() {
+
+  if (connections.includes('Demo Profile 01')) {
+    alert('This demo profile is already connected.');
+    return;
+  }
+
+  connections.push('Demo Profile 01');
+
+  updateConnections();
+
+  alert('Demo connection added! ❤️');
+
+}
+
+
+function updateConnections() {
+
+  const list = document.getElementById('connectionList');
+
+  if (connections.length === 0) {
+    list.innerHTML = '<p>No connections yet.</p>';
+    return;
+  }
+
+  list.innerHTML = '';
+
+  connections.forEach(name => {
+
+    const item = document.createElement('div');
+
+    item.className = 'message';
+    item.textContent = '❤️ ' + name + ' (Fictional Demo)';
+
+    list.appendChild(item);
+
+  });
+
+}
+
+
+// RESET DEMO
+
+function resetDemo() {
+
+  if (!confirm('Are you sure you want to reset your demo profile?')) {
+    return;
+  }
+
+  try {
+    localStorage.removeItem('genuineDemoProfile');
+  } catch (error) {
+    alert('Could not clear browser storage.');
+    return;
+  }
+
+  connections = [];
+  skippedProfiles = 0;
+
+  document.getElementById('userName').value = '';
+  document.getElementById('userBio').value = '';
+  document.getElementById('userInterest').value = '';
+  document.getElementById('userAvatar').value = '😊';
+
+  document.getElementById('previewAvatar').innerText = '😊';
+
+  updateConnections();
+
+  loadProfile();
+
+  alert('Demo reset successful!');
+
+  showScreen('home');
+}
+
+
+// START APP
+
+loadProfile();
+
+updateConnections();
+
+</script>
+
 </body>
 </html>
